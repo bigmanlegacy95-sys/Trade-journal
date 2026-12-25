@@ -87,7 +87,7 @@ function open(){
       el("button",{className:"btn",textContent:"Save selected trades",onclick:async e=>{
         const list=[];
         for(const {inp,tick,r} of items){if(!tick.checked)continue;const v=k=>inp[k].value.trim();
-          const t={acct:active,date:v("date"),symbol:v("symbol").toUpperCase(),side:v("side").toLowerCase(),lots:+v("lots"),entry:+v("entry"),exit:+v("exit"),pnl:+v("pnl"),fees:Math.round(-((+v("swap")||0)+(+v("commission")||0))*100)/100,sl:+v("sl")||null,tp:+v("tp")||null,open:v("open"),ticket:r.ticket||"",risk:null,setup:"",mood:"",notes:"Imported from MT5"+(r.ticket?" #"+r.ticket:"")+(v("open")?". Opened "+v("open").replace("T"," "):""),shot:"",link:""};
+          const t={acct:active,date:v("date"),symbol:v("symbol").toUpperCase(),side:v("side").toLowerCase(),lots:+v("lots"),entry:+v("entry"),exit:+v("exit"),pnl:+v("pnl"),fees:Math.round(-((+v("swap")||0)+(+v("commission")||0))*100)/100,sl:+v("sl")||null,tp:+v("tp")||null,open:v("open"),ticket:r.ticket||"",risk:/^XAU/.test(v("symbol").toUpperCase())&&+v("sl")>0&&(+v("entry")-+v("sl"))*(v("side").toLowerCase()==="buy"?1:-1)>0?Math.round(Math.abs(+v("entry")-+v("sl"))*+v("lots")*10000)/100:null,setup:"",mood:"",notes:"Imported from MT5"+(r.ticket?" #"+r.ticket:"")+(v("open")?". Opened "+v("open").replace("T"," "):""),shot:"",link:""};
           if(!t.date||!t.symbol||!/^(buy|sell)$/.test(t.side)||!(t.lots>0)||!(t.entry>0)||!(t.exit>0)||v("pnl")===""){msg.textContent="A selected trade has a missing or wrong field. Fix it or untick it.";wrap.scrollTop=0;return}
           list.push(t)}
         if(!list.length)return;e.target.disabled=true;
