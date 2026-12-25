@@ -34,8 +34,8 @@ nav{position:sticky;top:16px;grid-column:1;grid-row:1/3;align-self:start;flex-di
 #Gate:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}#Gate>.c:first-child{grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body::before{content:"";position:fixed;inset:0;background:url(mark.png) center/min(80vw,560px) no-repeat;opacity:.055;pointer-events:none;z-index:-1}.logo{width:64px;height:64px;border-radius:50%;display:block;margin-bottom:8px}
-</style></head><body>
-<div class="app"><nav id="nav"></nav><header><div class="hero"><div><img class="logo" src="logo.png" alt="Bigman Capital logo"><h1>BIGMAN CAPITAL | XAUUSD PLAYBOOK</h1><span id="clock"></span><div id="pill"></div></div>
+</style><style>:root{--ink:#1F2937;--gold:#1D4ED8}.hero{position:relative;overflow:hidden;isolation:isolate;background:#fff!important;color:#1F2937!important;border:1px solid #E1E6EF!important}.hero::before{content:'';position:absolute;inset:0;background:url(mark.png) center/340px no-repeat;opacity:.09;z-index:-1;pointer-events:none}.hero .sub,.hero .s,.hero .k,.hero .eqt{color:#5B6472!important}h1{color:#1D4ED8}.hero button,.hero select{color:#1F2937;border-color:#CBD3E1;background:#ffffffcc}.hero .b{border:1px solid currentColor}nav button.on,#df button.on,#approve,#log,#send{background:#1D4ED8;border-color:#1D4ED8;color:#fff}</style></head><body>
+<div class="app"><nav id="nav"></nav><header><div class="hero"><div><h1>BIGMAN CAPITAL | XAUUSD PLAYBOOK</h1><span id="clock"></span><div id="pill"></div></div>
 <div><div id="qt"></div><div class="s" id="qm"></div><div class="r"><button id="qn">Next</button><button id="qp">Pause</button><button id="qf">Bookmark</button><select id="qi" aria-label="Quote interval"><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option></select></div></div></div></header>
 <main>
 <section id="Gate"><div class="c"><h2>Execution gate</h2><div class="s" id="prog"></div><div id="bar"><i></i></div><div id="lock"></div><div id="checks"></div>
